@@ -21,7 +21,7 @@ def package(output: Path) -> Path:
     files.extend((PLUGIN / "inspector").glob("*.html"))
     files.extend((PLUGIN / "inspector").glob("*.css"))
     files.extend((PLUGIN / "inspector").glob("*.js"))
-    files.extend((PLUGIN / "assets").glob("*.svg"))
+    files.extend((PLUGIN / "assets").glob("*.png"))
 
     with ZipFile(artifact, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
         for path in sorted(files):

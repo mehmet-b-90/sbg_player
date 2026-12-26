@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const defaultImage = "../assets/sound.svg";
+const defaultImage = "../assets/megafon.png";
 const audioLimit = 8 * 1024 * 1024;
 const imageLimit = 3 * 1024 * 1024;
 const pageSize = 12;
