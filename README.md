@@ -34,6 +34,10 @@ python3 scripts/package_plugin.py
 ```
 Developed with support from OpenAI Codex.
 
+## License
+
+The SBG Player software is licensed under the GNU General Public License, version 3 only (`GPL-3.0-only`). See [LICENSE](LICENSE). The source code and packaging script are available in this repository. Imported sounds and artwork are subject to their own terms.
+
 ---
 
 ## SBG Player für OpenDeck (Deutsch)
@@ -72,3 +76,7 @@ python3 scripts/package_plugin.py
 ```
 
 Entwickelt mit Unterstützung von OpenAI Codex.
+
+### Lizenz
+
+Die Software SBG Player steht unter der GNU General Public License, ausschließlich Version 3 (`GPL-3.0-only`). Siehe [LICENSE](LICENSE). Der Quellcode und das Paketskript sind in diesem Repository verfügbar. Für importierte Sounds und Vorschaubilder gelten die jeweiligen Lizenzbedingungen.

@@ -23,9 +23,12 @@ def package(output: Path) -> Path:
     files.extend((PLUGIN / "inspector").glob("*.js"))
     files.extend((PLUGIN / "assets").glob("*.png"))
 
+    members = [(path.relative_to(PLUGIN), path) for path in files]
+    members.append((Path("LICENSE"), ROOT / "LICENSE"))
+
     with ZipFile(artifact, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
-        for path in sorted(files):
-            member = ZipInfo(path.relative_to(PLUGIN.parent).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
+        for name, path in sorted(members, key=lambda member: member[0].as_posix()):
+            member = ZipInfo((Path(PLUGIN.name) / name).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
             member.create_system = 3
             mode = 0o755 if path.name == manifest["CodePathLin"] else 0o644
             member.external_attr = (stat.S_IFREG | mode) << 16
