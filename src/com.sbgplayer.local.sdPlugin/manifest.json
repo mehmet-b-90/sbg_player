@@ -1,0 +1,22 @@
+{
+  "Name": "SBG Player",
+  "Author": "SBG Player Contributors",
+  "Description": "Assign locally cached sounds to OpenDeck keys.",
+  "Version": "1.0.0",
+  "Category": "SBG Player",
+  "CategoryIcon": "assets/sound",
+  "Icon": "assets/sound",
+  "CodePathLin": "launch",
+  "OS": [{"Platform": "linux"}],
+  "Actions": [
+    {
+      "UUID": "com.sbgplayer.local.play",
+      "Name": "Play sound",
+      "Tooltip": "Assign and play a cached sound.",
+      "Icon": "assets/sound",
+      "PropertyInspectorPath": "inspector/index.html",
+      "Controllers": ["Keypad"],
+      "States": [{"Image": "assets/sound", "ShowTitle": false}]
+    }
+  ]
+}

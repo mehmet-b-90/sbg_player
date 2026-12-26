@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SBG Player</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js" defer></script>
+  <script src="inspector.js" defer></script>
+</head>
+<body>
+  <section class="assignment" aria-labelledby="assigned-label">
+    <img id="assigned-image" class="tile" src="../assets/sound.svg" alt="">
+    <div class="grow">
+      <h1 id="assigned-label" data-text="assigned">Assigned sound</h1>
+      <p id="assigned-title" class="clip-title">—</p>
+      <p id="assigned-issue" class="warning" hidden></p>
+    </div>
+    <button id="clear" type="button" data-text="clear" disabled>Remove</button>
+  </section>
+
+  <div class="options">
+    <label for="volume"><span data-text="volume">Volume</span> <output id="volume-value" for="volume">70%</output></label>
+    <input id="volume" type="range" min="0" max="100" value="70" disabled>
+    <label for="mode" data-text="mode">Playback mode</label>
+    <select id="mode" disabled>
+      <option value="overlap" data-text="overlap">Overlap</option>
+      <option value="restart" data-text="restart">Restart</option>
+      <option value="toggle" data-text="toggle">Toggle</option>
+      <option value="once" data-text="once">Once</option>
+    </select>
+  </div>
+
+  <div class="status-row">
+    <p id="status" role="status" aria-live="polite"></p>
+    <button id="stop" type="button" data-text="stop" disabled>Stop preview</button>
+  </div>
+
+  <details id="import-section">
+    <summary data-text="importHeading">Import from SoundboardGuys</summary>
+    <form id="import-form" class="section-body">
+      <p class="hint" data-text="importHint">Find a sound in your browser and choose the downloaded audio file here.</p>
+      <label for="source" data-text="url">SoundboardGuys URL (optional)</label>
+      <input id="source" type="url" inputmode="url" maxlength="2048" placeholder="https://soundboardguys.com/sound/…">
+      <div class="buttons">
+        <button id="browse" type="button" data-text="browse" disabled>Open SoundboardGuys</button>
+        <button id="lookup" type="button" data-text="lookup" disabled>Load page details</button>
+      </div>
+      <div id="remote-card" class="assignment" hidden>
+        <img id="remote-image" class="tile small" src="../assets/sound.svg" alt="">
+        <span id="remote-title" class="clip-title grow"></span>
+        <button id="remote-assign" type="button" data-text="assignCached" hidden>Assign from cache</button>
+      </div>
+
+      <label for="title" data-text="title">Name (optional)</label>
+      <input id="title" type="text" maxlength="120">
+      <label for="audio" data-text="audio">Audio file</label>
+      <input id="audio" type="file" accept=".mp3,.wav,.ogg,.opus,.flac,audio/mpeg,audio/wav,audio/ogg,audio/flac">
+      <label for="image" data-text="image">Artwork (optional)</label>
+      <input id="image" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+
+      <div class="buttons">
+        <button id="preview-file" type="button" data-text="preview" disabled>Preview</button>
+        <button id="import" type="submit" class="primary" data-text="importAssign" disabled>Import and assign</button>
+      </div>
+    </form>
+  </details>
+
+  <details open>
+    <summary data-text="library">Local library</summary>
+    <div class="section-body">
+      <form id="search-form" class="search">
+        <label for="search" class="sr-only" data-text="searchLabel">Search local sounds</label>
+        <input id="search" type="search" maxlength="120" data-placeholder="searchLabel" placeholder="Search local sounds">
+        <button id="search-button" type="submit" data-text="search" disabled>Search</button>
+      </form>
+      <ul id="results"></ul>
+      <div class="buttons" id="paging" hidden>
+        <button id="previous" type="button" data-text="previous">Previous</button>
+        <button id="next" type="button" data-text="next">Next</button>
+      </div>
+    </div>
+  </details>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <p id="delete-title" class="clip-title"></p>
+    <p class="hint" data-text="deleteHint">Delete the cached files? Keys in other profiles may still use this sound.</p>
+    <div class="buttons">
+      <button id="cancel-delete" type="button" data-text="cancel">Cancel</button>
+      <button id="confirm-delete" type="button" class="danger" data-text="delete">Delete cache entry</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "com.sbgplayer.local.play": {
+    "Name": "Sound abspielen",
+    "Tooltip": "Einen lokal gespeicherten Sound zuweisen und abspielen."
+  }
+}

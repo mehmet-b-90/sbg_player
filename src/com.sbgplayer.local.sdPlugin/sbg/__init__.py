@@ -1,0 +1,1 @@
+"""SBG Player for OpenDeck."""
