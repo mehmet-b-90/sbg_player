@@ -32,6 +32,7 @@ If playback fails, check your audio connection with `pactl info`. If a sound is 
 PYTHONPATH=src/com.sbgplayer.local.sdPlugin python3 -B -m unittest discover -s tests -v
 python3 scripts/package_plugin.py
 ```
+Developed with support from OpenAI Codex.
 
 ---
 
@@ -69,3 +70,5 @@ Bei Wiedergabeproblemen prüfe die Audioverbindung mit `pactl info`. Fehlt ein S
 PYTHONPATH=src/com.sbgplayer.local.sdPlugin python3 -B -m unittest discover -s tests -v
 python3 scripts/package_plugin.py
 ```
+
+Entwickelt mit Unterstützung von OpenAI Codex.
